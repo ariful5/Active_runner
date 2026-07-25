@@ -19,7 +19,7 @@ jobs:
       - name: Checkout private repository
         uses: actions/checkout@v4
         with:
-          repository: your-username/your-private-repo-name
+          repository: ariful5/Active
           token: ${{ secrets.PRIVATE_REPO_PAT }}
 
       - name: Set up Python
