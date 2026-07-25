@@ -1,0 +1,39 @@
+name: Lamix Search Bot
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: lamix-search-bot
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 370
+
+    steps:
+      - name: Checkout private repository
+        uses: actions/checkout@v4
+        with:
+          repository: ariful5/Active
+          token: ${{ secrets.PRIVATE_REPO_PAT }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install requests
+      - name: Run Lamix Search Bot
+        run: python bot.py
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          MY_CHAT_ID: ${{ secrets.MY_CHAT_ID }}
+          GROUP_ID: ${{ secrets.GROUP_ID }}
+          TOPIC_ID: ${{ secrets.TOPIC_ID }}
