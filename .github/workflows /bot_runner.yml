@@ -1,7 +1,7 @@
 name: Lamix Search Bot
 
 on:
-  workflow_dispatch:          # হাতে চালাতেও পারবেন
+  workflow_dispatch:
 
 concurrency:
   group: lamix-search-bot
@@ -13,7 +13,7 @@ permissions:
 jobs:
   run-bot:
     runs-on: ubuntu-latest
-    timeout-minutes: 370      # ৬ ঘন্টা ১০ মিনিট (৫:৫৯ এর একটু বেশি)
+    timeout-minutes: 370
 
     steps:
       - name: Checkout private repository
