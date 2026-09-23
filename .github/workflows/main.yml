@@ -27,9 +27,12 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Install Chrome
+        uses: browser-actions/setup-chrome@v1
+
       - name: Install dependencies
         run: |
-          pip install requests
+          pip install requests selenium webdriver-manager
       - name: Run Lamix Search Bot
         run: python bot.py
         env:
