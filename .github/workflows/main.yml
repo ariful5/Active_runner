@@ -40,3 +40,11 @@ jobs:
           MY_CHAT_ID: ${{ secrets.MY_CHAT_ID }}
           GROUP_ID: ${{ secrets.GROUP_ID }}
           TOPIC_ID: ${{ secrets.TOPIC_ID }}
+
+      - name: Upload debug screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-screenshots
+          path: /tmp/*.png
+          if-no-files-found: ignore
